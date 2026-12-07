@@ -29,6 +29,9 @@ require_once __DIR__ . '/../helpers/crypto.php';
 
 class FnbbAcquirerMock
 {
+    /** The currency every card of this mock is billed in: a pula acquirer. VouchMorph asks; the acquirer states it (P251). */
+    private const CARD_CURRENCY = 'BWP';
+
     private PDO $db;
 
     private const DECLINED_PANS = [
@@ -166,8 +169,10 @@ class FnbbAcquirerMock
         return [
             'success' => true,
             'verified' => true,
+            'currency' => self::CARD_CURRENCY,
             'data' => [
                 'message' => 'Card active and passed pre-auth check',
+                'currency' => self::CARD_CURRENCY,
                 'verified' => true,
                 'pan_last4' => substr($pan, -4),
                 'card_balance' => $card['balance'],
