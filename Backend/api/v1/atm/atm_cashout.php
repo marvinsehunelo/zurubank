@@ -376,6 +376,6 @@ try {
     }
     error_log("ATM Cashout ERROR: " . $e->getMessage());
     error_log("ATM Cashout Trace: " . $e->getTraceAsString());
-    error_log("ATM Cashout Input: " . json_encode($data ?? []));
+    error_log("ATM Cashout Input: " . json_encode(array_keys((array)($data ?? [])))); // field names only: never a PIN, a key or an account number (P251)
     json_response("DECLINED", ["message" => $e->getMessage(), "timestamp" => time()]);
 }
