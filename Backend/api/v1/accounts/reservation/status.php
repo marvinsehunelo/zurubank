@@ -31,7 +31,7 @@ $rawBody = file_get_contents('php://input');
 $input = json_decode($rawBody, true);
 
 error_log("=== ZURUBANK reservation/status.php CALLED ===");
-error_log("Input: " . json_encode($input));
+error_log("Input: " . json_encode(array_keys((array)($input ?? [])))); // field names only: never a PIN, a key or an account number (P251)
 
 // ============================================================
 // 1. AUTHENTICATION

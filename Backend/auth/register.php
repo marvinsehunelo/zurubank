@@ -147,7 +147,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $data = json_decode($rawInput, true) ?: $_POST;
 
     // Log incoming data for debugging (remove in production)
-    error_log("Registration request received: " . json_encode($data));
+    error_log("Registration request received: " . json_encode(array_keys((array)($data ?? [])))); // field names only: never a PIN, a key or an account number (P251)
 
     // Validate required fields
     $required = ['full_name', 'email', 'password', 'phone'];

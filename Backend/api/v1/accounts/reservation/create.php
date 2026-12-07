@@ -19,7 +19,7 @@ require_once __DIR__ . '/../../../../helpers/virtual_accounts.php';
 $input = json_decode(file_get_contents('php://input'), true);
 
 error_log("=== ZURUBANK reservation/create.php CALLED ===");
-error_log("Input: " . json_encode($input));
+error_log("Input: " . json_encode(array_keys((array)($input ?? [])))); // field names only: never a PIN, a key or an account number (P251)
 
 // ============================================================
 // CERTIFICATE-BASED VERIFICATION (REQUIRED) — same convention as

@@ -222,7 +222,7 @@ try {
     }
     error_log("ZURUBANK REVERSE ERROR: " . $e->getMessage());
     error_log("ZURUBANK REVERSE Trace: " . $e->getTraceAsString());
-    error_log("ZURUBANK REVERSE Input: " . json_encode($data ?? []));
+    error_log("ZURUBANK REVERSE Input: " . json_encode(array_keys((array)($data ?? [])))); // field names only: never a PIN, a key or an account number (P251)
     
     // The held-money CHECK is a refusal, not a server fault.
     http_response_code(hold_is_held_money_refusal($e) ? 409 : 500);

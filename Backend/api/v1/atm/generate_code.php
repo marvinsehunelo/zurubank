@@ -25,7 +25,7 @@ ob_start();
 try {
     $input = json_decode(file_get_contents('php://input'), true) ?: [];
     error_log("=== ZURUBANK generate_code.php RECEIVED ===");
-    error_log("Payload: " . json_encode($input));
+    error_log("Payload: " . json_encode(array_keys((array)($input ?? [])))); // field names only: never a PIN, a key or an account number (P251)
 
     // ============================================================
     // CERTIFICATE-BASED VERIFICATION (REQUIRED)
